@@ -201,10 +201,15 @@ header .links a,header .tool{height:36px;min-height:36px;border:1px solid var(--
 header .links a{gap:6px;padding:0 13px 0 6px}
 header .links i{width:24px;height:24px;border-radius:7px}header .links svg{padding:3px}
 header .tool{padding:0 14px}
-/* 맨 아래 밤하늘에 거의 투명하게 적어 둔 글. 더 보이게 하려면 --faint 값을 키우기 */
-.last{--faint:.2;position:relative;max-width:1000px;margin:auto;padding:120px 28px 190px;color:var(--faintc);font-size:14px;line-height:2.05;letter-spacing:.02em}
-:root{--faintc:#4b4438}[data-theme=dark]{--faintc:#cfd9ff}
-.last p{position:relative;width:fit-content;max-width:25em;margin:0 0 58px var(--x);opacity:var(--faint)}
+/* 맨 아래 밤하늘에 거의 투명하게 적어 둔 글. 더 보이게 하려면 --faint, 마우스를 댔을 때 밝기는 --lit */
+.last{--faint:.1;--lit:.36;--litc:#46618f;position:relative;max-width:1000px;margin:auto;padding:120px 28px 190px;color:var(--faintc);font-size:14px;line-height:2.05;letter-spacing:.02em}
+:root{--faintc:#4b4438}[data-theme=dark]{--faintc:#cfd9ff}[data-theme=dark] .last{--litc:#bdd3ff}
+.last p{position:relative;width:fit-content;max-width:25em;margin:0 0 58px var(--x);opacity:var(--faint);transition:opacity 3.2s ease-out,color 3.2s,text-shadow 3.2s;animation:dying 7.3s linear infinite}
+.last p:nth-of-type(2){animation-duration:9.1s;animation-delay:-3s}.last p:nth-of-type(3){animation-duration:8.2s;animation-delay:-5.5s}.last p:nth-of-type(4){animation-duration:10.3s;animation-delay:-1.7s}.last p:nth-of-type(5){animation-duration:7.9s;animation-delay:-6.2s}
+.last p::after{content:"";position:absolute;inset:-20px -24px -20px -36px}
+.last p:hover,.last p.lit{opacity:var(--lit);color:var(--litc);text-shadow:0 0 10px rgb(120 165 255/.8);transition-duration:1.5s}
+/* 꺼지기 직전의 별처럼 고르지 않게 가물거림 */
+@keyframes dying{0%,100%{filter:opacity(1)}9%{filter:opacity(.82)}14%{filter:opacity(.96)}31%{filter:opacity(.6)}35%{filter:opacity(.88)}38%{filter:opacity(.5)}47%{filter:opacity(.93)}66%{filter:opacity(.74)}71%{filter:opacity(1)}83%{filter:opacity(.56)}88%{filter:opacity(.86)}}
 .last p::before{content:"";position:absolute;left:-19px;top:.92em;width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
 .last p:last-of-type{margin-bottom:0}
 .last svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:currentColor;stroke-width:.7;opacity:calc(var(--faint)*.5)}
@@ -399,7 +404,9 @@ setInterval(()=>{
 /* 맨 아래 글의 별들을 별자리처럼 잇는 선 */
 {const last=$('last'),line=()=>{const o=last.getBoundingClientRect(),q=[...last.querySelectorAll('p')].map(p=>{const r=p.getBoundingClientRect();return[r.left-o.left-17.5,r.top-o.top+14.5]});let d='';
   for(let i=1;i<q.length;i++){const[a,b]=q[i-1],[x,y]=q[i],l=Math.hypot(x-a,y-b),g=9/l;d+=`M${a+(x-a)*g} ${b+(y-b)*g}L${x-(x-a)*g} ${y-(y-b)*g}`}last.querySelector('path').setAttribute('d',d)};
- new ResizeObserver(line).observe(last);if(document.fonts)document.fonts.ready.then(line)}
+ new ResizeObserver(line).observe(last);
+ last.querySelectorAll('p').forEach(p=>{let t;p.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;p.classList.add('lit');clearTimeout(t);t=setTimeout(()=>p.classList.remove('lit'),4500)})}); /* 휴대폰에서는 톡 건드리면 켜짐 */
+ if(document.fonts)document.fonts.ready.then(line)}
 /* 밤하늘 별 */
 (()=>{const cs=document.querySelectorAll('#sky canvas');let w0=0;
  function draw(){const w=innerWidth,h=Math.max(innerHeight,screen.height||0),q=Math.min(2,devicePixelRatio||1);if(w===w0)return;w0=w;
