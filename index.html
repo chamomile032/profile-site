@@ -335,7 +335,7 @@ function go(to){if(to===cur)return;let d=to-cur;d-=n*Math.round(d/n);pick(to);F[
 const GUST=450; /* 그림 위를 이만큼(px) 빠르게 휘저으면 다음 작품. 클수록 덜 민감 */
 let last=null,sum=0,cool=0;
 topEl.addEventListener('pointermove',e=>{const p=last;last={x:e.clientX,t:e.timeStamp};
- if($('dlg').open||snow.drag||!p||e.timeStamp-p.t>140){sum=0;return}
+ if($('dlg').open||snow.drag||snow.push||!p||e.timeStamp-p.t>140){sum=0;return}
  const dx=e.clientX-p.x,sp=dx/Math.max(4,e.timeStamp-p.t),d=Math.sign(dx);if(!d)return;
  wind=Math.max(-1.5,Math.min(1.5,wind+dx*.0034));
  if(e.target.closest('.dial')){cool=e.timeStamp+1800;sum=0;return} /* 꽃에서 고른 직후엔 바람으로 바뀌지 않음 */
@@ -347,7 +347,7 @@ topEl.addEventListener('pointermove',e=>{const p=last;last={x:e.clientX,t:e.time
 topEl.addEventListener('pointerleave',()=>{last=null;sum=0});
 /* 꽃밭을 훑으면 스친 꽃의 작품으로 드르륵 */
 let bx=null;
-function scrub(e){if(snow.drag)return;const r=dial.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*FW,y=(e.clientY-r.top)/r.height*FH,dx=bx===null?0:x-bx;bx=x;
+function scrub(e){if(snow.drag||snow.push)return;const r=dial.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*FW,y=(e.clientY-r.top)/r.height*FH,dx=bx===null?0:x-bx;bx=x;
  const push=Math.max(-1.6,Math.min(1.6,dx*.12));F.forEach(f=>{const q=(f.x-x)/16;f.v+=push*Math.exp(-q*q)*2.4});P.forEach(p=>{const q=(p.x-x)/60;p.v+=push*Math.exp(-q*q)*.35});
  let to=0,best=1e9;F.forEach((f,i)=>{const d=(f.x-x)**2+((FH-f.h-y)*.3)**2;if(d<best){best=d;to=i}});if(to===cur)return;pick(to);
  if(e.pointerType!=='mouse'&&navigator.vibrate)try{navigator.vibrate(7)}catch(_){}}
@@ -388,11 +388,12 @@ setInterval(()=>{
 })();
 /* 휴대폰에서는 맨 아래 글을 톡 건드리면 켜짐 */
 [$('last')].forEach(p=>{let t;p.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;p.classList.add('lit');clearTimeout(t);t=setTimeout(()=>p.classList.remove('lit'),4500)})});
-/* ───── 눈: 캐모마일 밭에 조금씩 내려 납작하게 쌓임. 누르면 꺼지고, 끌면 눈덩이가 되어 구르다가 다시 눈에 묻힘 ─────
+/* ───── 눈: 캐모마일 밭에 조금씩 내려 납작하게 쌓임. 마우스가 세로로 지나가면 파이고, 가로로 쓸면 눈덩이가 뭉침.
+   눈덩이는 집어서 굴리거나 던질 수 있고, 살살 얹으면 눈사람, 세게 부딪히면 부서져 언덕이 됨. 혼자 남은 눈덩이는 다시 눈에 묻힘 ─────
    SNOW: 'winter' = 12~2월에만, true = 항상, false = 끄기 */
-const SNOW='winter',snow={drag:null,balls:[],h:[]};
+const SNOW='winter',snow={drag:null,push:null,balls:[],h:[]};
 (()=>{const cv=$('snow'),cx=cv.getContext('2d'),mon=new Date().getMonth();if(!(SNOW===true||SNOW==='winter'&&(mon===11||mon<2))){cv.remove();return}
- const CW=3,B=snow.balls,LOW=1.6;let W=0,H=0,h=[],T=[],bits=[],fl=[],raf=0,t0=0,used=false,maxR=17,ink='',tex=null,look='';
+ const CW=3,B=snow.balls,LOW=1.6;let W=0,H=0,h=[],T=[],bits=[],fl=[],raf=0,t0=0,used=false,maxR=17,ink='',tex=null,look='',mx=null,my=0;
  const rand=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),at0=i=>cl(i,0,h.length-1);
  function size(){const w=topEl.clientWidth,hh=topEl.clientHeight,q=Math.min(2,devicePixelRatio||1);if(w===W&&hh===H)return;const old=W;W=w;H=hh;cv.width=W*q;cv.height=H*q;cx.setTransform(q,0,0,q,0,0);
   maxR=W<640?14:17;const top=W<640?11:14;
@@ -404,29 +405,48 @@ const SNOW='winter',snow={drag:null,balls:[],h:[]};
  const ground=x=>{const i=cl(x/CW,0,h.length-1.01),k=i|0;return H-(h[k]+(h[k+1]-h[k])*(i-k))};
  function crumbs(x,y,k,v=0){while(k--)bits.push({x:x+rand(-8,8),y:y-rand(0,4),vx:rand(-60,60)+v*.12,vy:rand(-110,-30),r:rand(.8,2.4),a:rand(0,3)})}
  function dig(x,w,k){let got=0;for(let i=at0(Math.floor((x-w)/CW));i<=at0(Math.ceil((x+w)/CW));i++){const u=1-((i*CW-x)/w)**2;if(u<=0)continue;const t=Math.max(0,h[i]-LOW)*Math.min(1,k*u*1.6);h[i]-=t;got+=t*CW}return got}
- function heap(x,w,area){let s=0;const a=at0(Math.floor((x-w)/CW)),z=at0(Math.ceil((x+w)/CW)),f=i=>Math.max(0,1-((i*CW-x)/w)**2);for(let i=a;i<=z;i++)s+=f(i)*CW;if(s)for(let i=a;i<=z;i++)h[i]=Math.min(26,h[i]+area*f(i)/s)}
+ function heap(x,w,area){let s=0;const a=at0(Math.floor((x-w)/CW)),z=at0(Math.ceil((x+w)/CW)),f=i=>Math.max(0,1-((i*CW-x)/w)**2);for(let i=a;i<=z;i++)s+=f(i)*CW;if(s)for(let i=a;i<=z;i++)h[i]=Math.min(36,h[i]+area*f(i)/s)}
  function press(x){const g=dig(x,13,.75);if(g<6)return;heap(x-19,10,g*.3);heap(x+19,10,g*.3);crumbs(x,ground(x),5)}
- const newBall=x=>({x,y:H-5,r:4,a:0,vx:0,t:0,s:Array.from({length:14},()=>rand(.93,1.05))});
+ const newBall=x=>({x,y:H-5,r:4,a:0,vx:0,vy:0,tx:x,ty:H,on:null,ox:0,air:false,sink:0,t:0,ex:0,ey:0,idle:0,s:Array.from({length:14},()=>rand(.93,1.05))});
  const floor=b=>Math.min(H-LOW,ground(b.x)+Math.min(5,b.r*.4))-b.r; /* 살짝 파묻혀 앉음 */
- function step(dt){let busy=!!snow.drag||fl.length>0;
+ const rider=b=>B.find(o=>o.on===b),topOf=b=>{let q;while(q=rider(b))b=q;return b},stack=b=>{let k=1;while(b=rider(b))k++;return k},depth=b=>{let k=0;while(b=b.on)k++;return k};
+ /* 부서지면 부스러기가 튀고 그 자리에 언덕이 남음 */
+ function smash(b){if(b.dead)return;b.dead=true;const w=rider(b);if(w){w.on=null;w.vx=b.vx*.2;w.vy=-40;w.air=true}b.on=null;if(snow.drag===b){snow.drag=null;id=null;topEl.classList.remove('grabbing')}if(snow.push===b)snow.push=null;
+  heap(b.x,b.r*2.3+4,b.r*b.r*2);const k=Math.round(5+b.r*.6);for(let i=0;i<k;i++)bits.push({x:b.x+rand(-b.r,b.r)*.8,y:b.y+rand(-b.r,b.r*.5)*.8,vx:rand(-150,150)+b.vx*.2,vy:rand(-210,-30),r:rand(1,3.4),a:rand(0,3)})}
+ function step(dt){if(snow.push&&(snow.push.idle+=dt)>.13)letGo();let busy=!!snow.drag||fl.length>0;
   /* 눈송이: 바람(마우스)에 살짝 흔들리며 내려와 쌓임 */
   fl.forEach(f=>{f.p+=dt*1.2;f.x+=(Math.sin(f.p)*8+wind*110*(.4+f.z)+5)*dt;f.y+=f.v*dt;if(f.x<-50)f.x=W+40;if(f.x>W+50)f.x=-40;
    if(f.y>=ground(f.x)){const i=at0(Math.round(f.x/CW));if(h[i]<T[i]+1)for(let k=-4;k<=4;k++)if(h[i+k]!==undefined)h[i+k]+=.3*(1-Math.abs(k)/5);Object.assign(f,flake(-4))}});
   for(let i=0;i<h.length;i++){const l=h[at0(i-1)],r=h[at0(i+1)],d=(l+r)/2-h[i],g=T[i]-h[i];if(Math.abs(d)>1.6)h[i]+=d*Math.min(.45,dt*7);h[i]+=cl(g,-1,1)*dt*.9;if(Math.abs(g)>.05)busy=true}
-  for(let n=B.length;n--;){const b=B[n],held=snow.drag===b,x0=b.x;busy=true;
-   if(held)b.vx=cl((b.tx-b.x)*14,-900,900);else b.vx*=Math.exp(-dt*(1.1+h[at0(Math.round(b.x/CW))]*.05));
-   b.x+=b.vx*dt;if(b.x<b.r||b.x>W-b.r){b.x=cl(b.x,b.r,W-b.r);b.vx*=-.35}
-   const dx=b.x-x0;b.a+=dx/b.r;
-   if(held&&dx){const g=dig(b.x,b.r*.9+4,Math.min(1,Math.abs(dx)*.16));if(b.r<maxR)b.r=Math.min(maxR,Math.sqrt(b.r*b.r+g*.12));if(Math.random()<Math.abs(dx)*.045)crumbs(b.x-Math.sign(dx)*b.r,ground(b.x),1,-b.vx)}
-   if(!held&&Math.abs(b.vx)<7){b.vx=0;b.t+=dt;if(b.t>5){b.sink=(b.sink||0)+dt*5;if(b.sink>b.r*1.7){heap(b.x,b.r*1.5,b.r*b.r*.5);B.splice(n,1);continue}}}else{b.t=0;b.sink=0}
-   b.y+=(floor(b)+(b.sink||0)-b.y)*Math.min(1,dt*20);brush(b,dx/dt)}
-  if(B.length>5&&B[0]!==snow.drag)B[0].t=9;
+  for(let n=B.length;n--;){const b=B[n];busy=true;if(b.on)continue;const held=snow.drag===b||snow.push===b,x0=b.x,f=floor(b)+(b.sink||0);
+   if(held){const up=b.ty<f-b.r-8,y0=b.y;b.vx=cl((b.tx-b.x)*14,-1100,1100);b.x+=b.vx*dt;b.y+=((up?b.ty:f)-b.y)*Math.min(1,dt*18);b.vy=cl((b.y-y0)/dt,-900,900);b.air=b.y<f-3}
+   else{b.vy+=1500*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
+    if(b.y>=f){if(b.air&&b.vy>230){const v=b.vy;crumbs(b.x,f+b.r,Math.min(9,v/75|0),b.vx);const g=dig(b.x,b.r*1.1,Math.min(.5,v/1600));heap(b.x-b.r*1.4,b.r*.8,g*.4);heap(b.x+b.r*1.4,b.r*.8,g*.4);b.vy=-v*.2}else b.vy=0;b.y=f;b.air=b.vy<0;b.vx*=Math.exp(-dt*(1.1+h[at0(Math.round(b.x/CW))]*.05))}
+    else if(b.y<f-4)b.air=true;else if(!b.air)b.y=f}
+   if(b.x<b.r||b.x>W-b.r){b.x=cl(b.x,b.r,W-b.r);b.vx*=-.4}
+   const dx=b.x-x0;b.a+=dx/b.r*(b.air?.5:1);
+   if(held&&dx&&!b.air){const g=dig(b.x,b.r*.9+4,Math.min(1,Math.abs(dx)*.16));if(b.r<maxR)b.r=Math.min(maxR,Math.sqrt(b.r*b.r+g*.12));if(Math.random()<Math.abs(dx)*.045)crumbs(b.x-Math.sign(dx)*b.r,ground(b.x),1,-b.vx)}
+   if(!held&&!b.air&&Math.abs(b.vx)<7&&!rider(b)){b.vx=0;b.t+=dt;if(b.t>6){b.sink=(b.sink||0)+dt*5;if(b.sink>b.r*1.7){heap(b.x,b.r*1.5,b.r*b.r*.5);B.splice(n,1);continue}}}else{b.t=0;b.sink=Math.max(0,b.sink-dt*25)}
+   brush(b,dx/dt)}
+  /* 살살 내려놓으면 얹히고(3단까지), 세게 부딪히면 둘 다 부서져 언덕이 됨 */
+  for(const u of B)for(const v of B){if(u===v||u.on||v.on||u.dead||v.dead||(u.y===v.y?B.indexOf(u)>B.indexOf(v):u.y>v.y))continue;const p=topOf(v),dx=u.x-p.x,dy=u.y-p.y,d=Math.hypot(dx,dy),mine=u===snow.drag;
+   if(!mine&&u.air&&!rider(u)&&!v.air&&dy<0&&u.vy>=0&&d<p.r+u.r&&Math.abs(dx)<p.r*.8&&u.r<=p.r*1.15&&Math.hypot(u.vx,u.vy)<560&&stack(v)<3){u.on=p;u.ox=dx*.3;u.vx=u.vy=0;u.air=false;u.a=0;u.t=u.sink=0;v.t=0;crumbs(u.x,u.y+u.r,4);continue}
+   for(let q=v;q;q=rider(q)){const ex=u.x-q.x,ey=u.y-q.y,e=Math.hypot(ex,ey)||1,o=u.r+q.r-e;if(o<=0)continue;if((mine||v===snow.drag)&&Math.abs(ey)>(u.r+q.r)*.45)continue; /* 들고 위로 지나가는 중 */
+    const hitv=-((u.vx-v.vx)*ex+(u.vy-v.vy)*ey)/e;if(hitv>150){smash(u);smash(q);break}
+    if(q!==v)continue;const g=ex<0?-1:1,mu=u.r*u.r,mv=v.r*v.r,hu=mine||u===snow.push,hv=v===snow.drag||v===snow.push;if(!hu)u.x+=g*o*(hv?1:mv/(mu+mv));if(!hv)v.x-=g*o*(hu?1:mu/(mu+mv));
+    const rv=(u.vx-v.vx)*g;if(rv<0){const J=-1.2*rv/(1/mu+1/mv);if(!hu)u.vx+=J/mu*g;if(!hv)v.vx-=J/mv*g}}}
+  for(let n=B.length;n--;)if(B[n].dead)B.splice(n,1);
+  /* 얹힌 눈덩이는 아래를 따라감. 빠르게 끌면 떨어짐 */
+  B.filter(b=>b.on).sort((p,q)=>depth(p)-depth(q)).forEach(b=>{const o=b.on,x=o.x+b.ox;if(Math.abs(x-b.x)>b.r*.75){b.on=null;b.vx=0;b.vy=-60;b.air=true;return}b.x+=(x-b.x)*Math.min(1,dt*16);b.y=o.y-(o.r+b.r)*.84});
+  if(B.length>8){const b=B.find(b=>!b.on&&!rider(b)&&b!==snow.drag&&b!==snow.push);if(b)b.t=9}
+  B.forEach(b=>{if(!b.on||rider(b))return;let ex=0,ey=0;if(mx!==null){const X=mx-b.x,Y=my-b.y,d=Math.hypot(X,Y)||1,k=Math.min(1,d/60);ex=X/d*k;ey=Y/d*k}const k=Math.min(1,dt*9);b.ex+=(ex-b.ex)*k;b.ey+=(ey-b.ey)*k});
   bits=bits.filter(d=>{d.vy+=430*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;return d.y<ground(d.x)+2});return busy||bits.length>0}
  /* 굴러가는 눈덩이가 스치면 꽃도 조금 흔들림 */
  function brush(b,v){if(Math.abs(v)<12)return;const l=dial.offsetLeft,k=dial.offsetWidth/FW;[P,F].forEach(q=>q.forEach(p=>{const d=(l+p.x*k-b.x)/(b.r+11);p.v+=cl(v*.0009,-.28,.28)*Math.exp(-d*d)}))}
  function blob(x,y,r,a,s){const n=s.length,p=i=>{const t=a+i*6.2832/n,q=r*s[(i+n)%n];return[x+Math.cos(t)*q,y+Math.sin(t)*q]};cx.beginPath();for(let i=0;i<=n;i++){const u=p(i),w=p(i+1),m=[(u[0]+w[0])/2,(u[1]+w[1])/2];i?cx.quadraticCurveTo(u[0],u[1],m[0],m[1]):cx.moveTo(m[0],m[1])}}
  function draw(){paint();cx.clearRect(0,0,W,H);const day=root.dataset.theme!=='dark';cx.fillStyle=tex;cx.strokeStyle='rgb(140 156 178/.55)';cx.lineWidth=1;
-  B.forEach(b=>{blob(b.x,b.y,b.r,b.a,b.s);cx.fill();if(day)cx.stroke()});
+  [...B].sort((p,q)=>depth(p)-depth(q)).forEach(b=>{blob(b.x,b.y,b.r,b.a,b.s);cx.fill();if(day||b.on)cx.stroke();
+   if(b.on&&!rider(b)){cx.fillStyle='#3a4058';for(const d of[-.27,.27]){cx.beginPath();cx.arc(b.x+(d*(1-Math.abs(b.ex)*.25)+b.ex*.4)*b.r,b.y+(b.ey*.38-.08)*b.r,Math.max(1,b.r*.095),0,6.3);cx.fill()}cx.fillStyle=tex}});
   cx.beginPath();cx.moveTo(-2,H+2);cx.lineTo(-2,H-h[0]);for(let i=0;i<h.length;i++)cx.lineTo(i*CW,H-h[i]);cx.lineTo(W+2,H+2);cx.fill();if(day)cx.stroke();
   cx.fillStyle=day?'#b4c0d0':ink;fl.forEach(f=>{cx.globalAlpha=.35+f.z*.4;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.3);cx.fill()});cx.globalAlpha=1;
   cx.fillStyle=ink;bits.forEach(d=>{cx.beginPath();cx.ellipse(d.x,d.y,d.r,d.r*.75,d.a,0,6.3);cx.fill();if(day)cx.stroke()})}
@@ -435,18 +455,26 @@ const SNOW='winter',snow={drag:null,balls:[],h:[]};
  new ResizeObserver(wake).observe(topEl);new IntersectionObserver(()=>setTimeout(wake)).observe(topEl);document.addEventListener('visibilitychange',wake);new MutationObserver(wake).observe(root,{attributes:true,attributeFilter:['data-theme']});wake();
  /* 누르고 굴리기 */
  const at=e=>{const r=topEl.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},hit=(x,y,p)=>B.find(b=>Math.hypot(b.x-x,b.y-y)<b.r+p),on=(x,y,p)=>y<=H+2&&(y>ground(x)-p||y>H-15-p);
- let id=null,sx=0,start=null;
- topEl.addEventListener('pointerdown',e=>{used=false;if(e.button||e.target.closest('a,button'))return;const[x,y]=at(e),p=e.pointerType==='mouse'?4:10,b=hit(x,y,p);if(!b&&!on(x,y,p))return;
-  id=e.pointerId;sx=x;start=true;used=true;if(b)take(b,x);else press(x);wake();e.preventDefault()});
- function take(b,x){snow.drag=b;b.tx=x;b.t=b.sink=0;topEl.classList.add('grabbing')}
- addEventListener('pointermove',e=>{const[x,y]=at(e);
-  if(id===null){if(e.pointerType==='mouse')topEl.classList.toggle('grab',!!(!e.target.closest?.('a,button')&&(hit(x,y,4)||on(x,y,4))));return}
-  if(e.pointerId!==id)return;
-  if(!snow.drag&&start&&Math.abs(x-sx)>5){const b=newBall(sx);b.y=floor(b);B.push(b);take(b,x)}
-  if(snow.drag)snow.drag.tx=x;wake()},{passive:true});
- const drop=e=>{if(e.pointerId!==id)return;id=null;start=null;const b=snow.drag;snow.drag=null;topEl.classList.remove('grabbing');if(b)b.vx=cl(b.vx,-420,420)};
+ let id=null,lx=null,ly=0,run=0;
+ const letGo=()=>{const b=snow.push;snow.push=null;run=0;if(b)b.vx=cl(b.vx,-430,430)};
+ /* 누르지 않아도: 세로로 지나가면 파이고, 가로로 쓸면 커서 앞에 눈덩이가 뭉침 */
+ function plow(x,y){const px=lx,py=ly;lx=x;ly=y;if(px===null)return;const dx=x-px,dy=y-py,in1=y>H-21&&y<H+3,cross=in1||(py<H-21)!==(y<H-21)&&y<H+40;
+  if(!cross||Math.abs(dx)>400){if(snow.push)letGo();run=0;return}
+  if(Math.abs(dy)>Math.abs(dx)*1.2){if(snow.push&&Math.abs(dy)>3)letGo();if(!snow.push&&!hit(x,y,2)){const g=dig(x,12,Math.min(.8,Math.abs(dy)*.06));if(g>4){heap(x-17,9,g*.3);heap(x+17,9,g*.3);if(g>12)crumbs(x,ground(x),Math.min(4,g/14|0))}}return}
+  if(!in1||!dx)return;const s=Math.sign(dx);
+  if(snow.push&&snow.push.dir!==s&&Math.abs(dx)>2)letGo();
+  if(!snow.push){if(hit(x,y,3)){run=0;return}run=Math.sign(run)===s?run+dx:dx;if(Math.abs(run)<12)return;const b=newBall(cl(px,8,W-8));b.dir=s;b.y=floor(b);B.push(b);snow.push=b}
+  const b=snow.push;b.idle=0;b.tx=x+s*b.r*.7;b.ty=H}
+ topEl.addEventListener('pointerdown',e=>{used=false;if(e.button||e.target.closest('a,button'))return;const[x,y]=at(e),m=e.pointerType==='mouse',p=m?4:10,b=hit(x,y,p);if(!b&&!on(x,y,p))return;
+  used=true;wake();if(b){if(snow.push)letGo();id=e.pointerId;take(b,x,y)}else{press(x);if(!m){id=e.pointerId;lx=x;ly=y;mx=x;my=y}}e.preventDefault()});
+ function take(b,x,y){b.on=null;snow.drag=b;b.tx=x;b.ty=y;b.t=b.sink=0;topEl.classList.add('grabbing')}
+ addEventListener('pointermove',e=>{const[x,y]=at(e),m=e.pointerType==='mouse';
+  if(id===null){if(!m)return;mx=x;my=y;if(document.querySelector('dialog[open]')){lx=null;return}if(y>-40&&y<H+60)plow(x,y);else lx=null;topEl.classList.toggle('grab',!!(!e.target.closest?.('a,button')&&hit(x,y,4)));wake();return}
+  if(e.pointerId!==id)return;mx=x;my=y;if(snow.drag){snow.drag.tx=x;snow.drag.ty=y;lx=null}else plow(x,m?y:H-6);wake()},{passive:true});
+ const drop=e=>{if(e.pointerId!==id)return;id=null;lx=null;letGo();const b=snow.drag;snow.drag=null;topEl.classList.remove('grabbing');if(b)b.vx=cl(b.vx,-650,650)};
  addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
  topEl.addEventListener('click',e=>{if(used){e.stopPropagation();e.preventDefault();used=false}},true);
+ topEl.addEventListener('touchstart',e=>{const[x,y]=at(e.touches[0]);if(!e.target.closest('a,button')&&hit(x,y,10))e.preventDefault()},{passive:false});
 })();
 /* 밤하늘 별 */
 (()=>{const cs=document.querySelectorAll('#sky canvas');let w0=0;
