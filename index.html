@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="ko" data-theme="dark">
 <head>
+<!-- 방문자 통계(Google Analytics). 실제 주소에서만 집계 -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+if(location.hostname==='chamomile032.pages.dev'){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-RCM86KQ43L';document.head.append(g);gtag('js',new Date());gtag('config','G-RCM86KQ43L')}
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>캐모마일</title>
@@ -417,7 +422,7 @@ function cards(id,ws){
  [...$(id).children].forEach((c,i)=>c.firstChild.onclick=()=>open_(ws[i]))}
 function open_(w){
  $('d').innerHTML=`<div class="cover">${pic(w)}</div><div><h2 id="dt">${esc(w.title)}</h2>${w.by?`<p class="by">제작 ${esc(w.by)}</p>`:''}<p class="line">${esc(w.line)}</p>${w.desc?`<p>${esc(w.desc)}</p>`:''}<div class="tags">${w.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div><div class="btns">${w.links.map((l,i)=>`<a class="go${i?' alt':''}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div>${w.adult?'<p class="line" style="margin:14px 0 0;font-size:14px">젠잇에서 성인인증이 필요한 작품이에요.</p>':''}</div>`;
- if(!$('dlg').open)$('dlg').showModal();try{history.replaceState(null,'','#w-'+w.id)}catch(e){}}
+ if(!$('dlg').open)$('dlg').showModal();gtag('event','select_content',{content_type:w.by?'추천 작품':'내 작품',content_id:w.title});try{history.replaceState(null,'','#w-'+w.id)}catch(e){}}
 $('dlg').addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};document.querySelector('.x').onclick=()=>$('dlg').close();
 $('hc').onclick=$('hb').onclick=()=>open_(WORKS[cur]);
