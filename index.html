@@ -8,8 +8,8 @@ if(location.hostname==='chamomile032.pages.dev'){const g=document.createElement(
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>캐모마일</title>
-<meta name="description" content="캐모마일이 만든 인터랙티브 스토리와 캐릭터를 모아 둔 곳">
+<title>캐탕냑</title>
+<meta name="description" content="캐탕냑이 만든 인터랙티브 스토리와 캐릭터를 모아 둔 곳">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2347607a'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='16' cy='8' rx='3.4' ry='6'/%3E%3Cellipse cx='16' cy='24' rx='3.4' ry='6'/%3E%3Cellipse cx='8' cy='16' rx='6' ry='3.4'/%3E%3Cellipse cx='24' cy='16' rx='6' ry='3.4'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e0a02c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
@@ -17,7 +17,7 @@ if(location.hostname==='chamomile032.pages.dev'){const g=document.createElement(
 /* ───────── 작품 목록: 여기만 고치면 사이트가 바뀝니다 ─────────
    새 작품은 맨 위에 { ... }, 한 덩어리를 추가하세요.
    id    주소에 쓰는 영어 이름       img   표지 이미지 주소
-   adult 19세 작품이면 true         links [버튼 이름, 주소]            */
+   adult true면 첫 화면에 맨 먼저 뜨지 않음(표시는 없음)         links [버튼 이름, 주소]            */
 const C = 'https://d3lna1f15u7pcs.cloudfront.net/media/characters/';
 const G = 'https://genit.ai/ko/contents/';
 const WORKS = [
@@ -45,12 +45,12 @@ const WORKS = [
   desc:'사람의 마음이 ‘맛’으로 다가온다. 남들은 결코 알지 못하는, 오직 한 사람만이 짊어진 기묘한 감각.',
   tags:['대학생활','로맨스','순애','현대','일상','캠퍼스'],
   img:C+'5b9399e3-d76e-4a4c-a054-e696d57f08e1/profile/profile_41699570.webp',
-  links:[['세이프티 버전 플레이',G+'5b9399e3-d76e-4a4c-a054-e696d57f08e1'],['19세 버전',G+'c5693921-2168-4fce-a47d-ad4f3b08238e']] },
+  links:[['세이프티 버전 플레이',G+'5b9399e3-d76e-4a4c-a054-e696d57f08e1'],['언세이프티 버전',G+'c5693921-2168-4fce-a47d-ad4f3b08238e']] },
 { id:'stranger', title:'나의 낯선 [ ___ ]', line:'당신이 주문한 ‘그녀’는 누구인가요?',
   desc:'기억 조작 기업 ‘레테(Lethe)’는 사람의 뇌를 백지로 포맷하고, 고객이 주문한 기억을 덮어씌워 완벽한 연인이나 가족으로 배송한다.',
   tags:['로맨스','피폐','연기','빈칸','구원','디스토피아'],
   img:C+'07892169-48a4-417a-8ef8-005f2ef89082/profile/profile_3b2bc6b7.webp',
-  links:[['세이프티 버전 플레이',G+'07892169-48a4-417a-8ef8-005f2ef89082'],['19세 버전',G+'f31866a6-fe51-41ae-90fc-696d11b64445']] },
+  links:[['세이프티 버전 플레이',G+'07892169-48a4-417a-8ef8-005f2ef89082'],['언세이프티 버전',G+'f31866a6-fe51-41ae-90fc-696d11b64445']] },
 { id:'cursed-armor', title:'저주받은 악령 갑주인데, 숙주가 너무 작다', line:'마갑의 새 주인은, 솜털 같은 소녀.',
   desc:'수백 년을 전장의 망령으로 군림한 ‘살아있는 갑옷’. 긴 잠에서 깨어나 맞이한 새 주인은 투구 하나조차 버거워 보이는 꼬마였다.',
   tags:['판타지','다크판타지','착각물'],
@@ -95,7 +95,7 @@ const RECS = [
 { id:'r-ts', title:'부랄친구가 TS됐다', by:'이세계민원', line:'부랄친구 부랄이 없어짐',
   tags:['TS','순애','현대판타지','소꿉친구'],
   img:C+'97c930c2-d128-42ce-bef4-31d37f837bd2/profile/profile_eefe76d5.webp',
-  links:[['리뷰 읽기',T+'34'],['세이프티 버전 플레이',G+'97c930c2-d128-42ce-bef4-31d37f837bd2'],['19세 버전',G+'06df0bbc-32df-42f1-b369-14fa1c09bcbb']] },
+  links:[['리뷰 읽기',T+'34'],['세이프티 버전 플레이',G+'97c930c2-d128-42ce-bef4-31d37f837bd2'],['언세이프티 버전',G+'06df0bbc-32df-42f1-b369-14fa1c09bcbb']] },
 { id:'r-not-that', title:'그런 거 아니야..', by:'비츠', line:'위기라는 것.', adult:true,
   tags:['현대','여친'],
   img:C+'1c917b42-7146-464f-ae9c-8f1366e07c30/profile/profile_dcd95d97.webp',
@@ -119,7 +119,7 @@ const RECS = [
 { id:'r-the-tale', title:'더 테일 | THE TALE', by:'도토리', line:'분탕과 선동은 쓰기 나름',
   tags:['현대판타지','다크판타지','아포칼립스','디스토피아','헌터','이능력'],
   img:C+'a1db820f-5523-43e5-9a89-0899f58f4fcf/profile/profile_564b0938.webp',
-  links:[['리뷰 읽기',T+'20'],['세이프티 버전 플레이',G+'a1db820f-5523-43e5-9a89-0899f58f4fcf'],['19세 버전',G+'ac50b762-5b5e-4bba-a0c7-eb6eed260d18']] },
+  links:[['리뷰 읽기',T+'20'],['세이프티 버전 플레이',G+'a1db820f-5523-43e5-9a89-0899f58f4fcf'],['언세이프티 버전',G+'ac50b762-5b5e-4bba-a0c7-eb6eed260d18']] },
 { id:'r-apocalypse', title:'아포칼립스에서 살아남기!', by:'니노막시무스', line:'아포칼립스에 미소녀를 안숨김', adult:true,
   tags:['현대판타지','아포칼립스','생존','근미래','하렘'],
   img:C+'1c18c0e6-dda4-41e5-af33-87b0e5ddfdff/profile/profile_83a0b94c.webp',
@@ -147,11 +147,11 @@ const RECS = [
 { id:'r-villain', title:'취업 실수로 빌런이 되어버렸다', by:'네-오', line:'노점 단속 중 경찰관의 공개 고백에 따른 북극곰 서식지 훼손의 직무상 과잉행위 여부 판례',
   tags:['현대판타지','개그','일상','빌런','하렘','이종족'],
   img:C+'16d4a20d-7ee8-4f4d-b6e1-b1ff42b366ee/profile/profile_58f97d69.webp',
-  links:[['리뷰 읽기',T+'4'],['세이프티 버전 플레이',G+'16d4a20d-7ee8-4f4d-b6e1-b1ff42b366ee'],['19세 버전',G+'6cd950fa-2f05-46a9-9be0-34470bc060e5']] },
+  links:[['리뷰 읽기',T+'4'],['세이프티 버전 플레이',G+'16d4a20d-7ee8-4f4d-b6e1-b1ff42b366ee'],['언세이프티 버전',G+'6cd950fa-2f05-46a9-9be0-34470bc060e5']] },
 { id:'r-noona', title:'눈나 나 죽어', by:'메이플', line:'헤으응...',
   tags:['현대판타지','순애','누나','일상','현대','로맨스'],
   img:C+'0a78820e-2691-408c-8156-3c2a6a7b03c0/profile/profile_f47e3317.webp',
-  links:[['리뷰 읽기',T+'1'],['세이프티 버전 플레이',G+'0a78820e-2691-408c-8156-3c2a6a7b03c0'],['19세 버전',G+'6ce01819-82d9-41c1-9dc3-d64293423f73']] },
+  links:[['리뷰 읽기',T+'1'],['세이프티 버전 플레이',G+'0a78820e-2691-408c-8156-3c2a6a7b03c0'],['언세이프티 버전',G+'6ce01819-82d9-41c1-9dc3-d64293423f73']] },
 ];
 /* ───────── 작품 목록 끝 ───────── */
 try{document.documentElement.dataset.theme=localStorage.getItem('mode')||'dark'}catch(e){}
@@ -192,6 +192,7 @@ header .wrap{display:flex;align-items:center;gap:8px;height:84px}
 .links a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgb(46 55 64/.18)}
 .links i{position:relative;isolation:isolate;display:block;width:38px;height:38px;border-radius:10px;overflow:hidden;flex:none}
 .links img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;background:#fff}
+.links img[src*=youtube]{padding:8%}
 .links img[src*=tistory]{padding:14%;background:#fff;border:1px solid #d3c9bc;border-radius:inherit}
 .links svg{width:100%;height:100%;padding:9px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .links img~svg{visibility:hidden}
@@ -226,7 +227,6 @@ button.cover:hover img{transform:scale(1.03)}
 .cover.bad img{display:none}
 .tick{animation:tick .16s ease-out}
 @keyframes tick{from{transform:translateY(9px)}}
-.age{position:absolute;top:10px;left:10px;background:#a8382f;color:#fff;font-size:13px;font-weight:800;line-height:1;padding:6px 8px;border-radius:7px}
 .hero h1{font-size:clamp(30px,3.3vw,44px);line-height:1.2;letter-spacing:-.035em;font-weight:800;margin:0 0 14px;text-wrap:balance}
 .hero .line{font-size:18px;color:var(--sub);margin:0 0 26px}
 .go{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;border:0;background:var(--accent);color:var(--on);font-weight:700;text-decoration:none}
@@ -266,8 +266,8 @@ footer{padding:30px 0 14px;color:var(--sub);font-size:14px}
 <div id="sky" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas><i></i></div>
 <div class="top"><div class="art" aria-hidden="true"><canvas id="breeze" width="960" height="960"></canvas></div>
 <header><div class="wrap">
-<a class="brand" href="./">캐모마일</a>
-<nav class="links" aria-label="다른 곳에서 만나기"><a href="https://genit.ai/ko/users/d640a2b2-88cb-4011-ae84-7f1db9eafc38" target="_blank" rel="noopener" title="젠잇"><i><img src="https://genit.ai/favicon-512.png" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7.5L7 21v-3.500H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M12 7.500l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1z"/></svg></i><span>젠잇</span></a><a href="https://kamille032.tistory.com/" target="_blank" rel="noopener" title="티스토리"><i><img src="https://www.tistory.com/favicon.ico" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500h8.500"/><path d="M16.200 4.300a2.120 2.120 0 0 1 3 3L8 18.500l-4 1 1-4z"/><path d="M14 6.500l3 3"/></svg></i><span>티스토리</span></a><a href="https://open.kakao.com/o/sxfpWiki" target="_blank" rel="noopener" title="카카오 오픈채팅"><i><img src="https://open.kakao.com/favicon.ico" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c4 0 7 2.500 7 5.700s-3 5.700-7 5.700c-.7 0-1.400-.1-2-.2L4.500 17l.8-3.200C3.900 12.800 3 11.300 3 9.700 3 6.500 6 4 10 4z"/><path d="M19.300 10.500c1.100.9 1.700 2.100 1.700 3.500 0 1.500-.7 2.800-1.900 3.700l.6 2.800-3-1.500c-2 .4-4-.1-5.400-1.100"/></svg></i><span>오픈채팅</span></a></nav>
+<a class="brand" href="./">캐탕냑</a>
+<nav class="links" aria-label="다른 곳에서 만나기"><a href="https://genit.ai/ko/users/d640a2b2-88cb-4011-ae84-7f1db9eafc38" target="_blank" rel="noopener" title="젠잇"><i><img src="https://genit.ai/favicon-512.png" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7.5L7 21v-3.500H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M12 7.500l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1z"/></svg></i><span>젠잇</span></a><a href="https://kamille032.tistory.com/" target="_blank" rel="noopener" title="티스토리"><i><img src="https://www.tistory.com/favicon.ico" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500h8.500"/><path d="M16.200 4.300a2.120 2.120 0 0 1 3 3L8 18.500l-4 1 1-4z"/><path d="M14 6.500l3 3"/></svg></i><span>티스토리</span></a><a href="https://www.youtube.com/@Catangnyak" target="_blank" rel="noopener" title="유튜브"><i><img src="https://www.youtube.com/favicon.ico" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="4"/><path d="M10.300 9.300v5.400l4.500-2.700z"/></svg></i><span>유튜브</span></a><a href="https://open.kakao.com/o/sxfpWiki" target="_blank" rel="noopener" title="카카오 오픈채팅"><i><img src="https://open.kakao.com/favicon.ico" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c4 0 7 2.500 7 5.700s-3 5.700-7 5.700c-.7 0-1.400-.1-2-.2L4.500 17l.8-3.200C3.900 12.800 3 11.300 3 9.700 3 6.500 6 4 10 4z"/><path d="M19.300 10.500c1.100.9 1.700 2.100 1.700 3.500 0 1.500-.7 2.800-1.900 3.700l.6 2.800-3-1.500c-2 .4-4-.1-5.400-1.100"/></svg></i><span>오픈채팅</span></a></nav>
 <button class="tool" id="theme">☀ 밝게</button>
 </div></header>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -280,14 +280,14 @@ footer{padding:30px 0 14px;color:var(--sub);font-size:14px}
 <section class="works" id="works"><div class="wrap"><h2>전체 작품</h2><div class="chips" id="chips"></div><ul class="grid" id="grid"></ul></div></section>
 <section class="recs" id="recs"><div class="wrap"><h2>추천 작품</h2><p class="note">티스토리에 리뷰를 남긴 다른 제작자분들의 작품이에요. 리뷰는 젠잇 리뷰 이벤트에 참여하며 쓴 글입니다.</p><ul class="grid" id="rgrid"></ul></div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 캐모마일</span><nav class="links foot" aria-label="다른 곳에서 만나기"><a href="https://genit.ai/ko/users/d640a2b2-88cb-4011-ae84-7f1db9eafc38" target="_blank" rel="noopener" title="젠잇"><i><img src="https://genit.ai/favicon-512.png" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7.5L7 21v-3.500H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M12 7.500l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1z"/></svg></i><span>젠잇</span></a><a href="https://kamille032.tistory.com/" target="_blank" rel="noopener" title="티스토리"><i><img src="https://www.tistory.com/favicon.ico" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500h8.500"/><path d="M16.200 4.300a2.120 2.120 0 0 1 3 3L8 18.500l-4 1 1-4z"/><path d="M14 6.500l3 3"/></svg></i><span>티스토리</span></a><a href="https://open.kakao.com/o/sxfpWiki" target="_blank" rel="noopener" title="카카오 오픈채팅"><i><img src="https://open.kakao.com/favicon.ico" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c4 0 7 2.500 7 5.700s-3 5.700-7 5.700c-.7 0-1.400-.1-2-.2L4.500 17l.8-3.200C3.900 12.800 3 11.300 3 9.700 3 6.500 6 4 10 4z"/><path d="M19.300 10.500c1.100.9 1.700 2.100 1.700 3.500 0 1.500-.7 2.800-1.900 3.700l.6 2.800-3-1.500c-2 .4-4-.1-5.400-1.100"/></svg></i><span>오픈채팅</span></a></nav></div></footer>
+<footer><div class="wrap"><span>© 2026 캐탕냑</span><nav class="links foot" aria-label="다른 곳에서 만나기"><a href="https://genit.ai/ko/users/d640a2b2-88cb-4011-ae84-7f1db9eafc38" target="_blank" rel="noopener" title="젠잇"><i><img src="https://genit.ai/favicon-512.png" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7.5L7 21v-3.500H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M12 7.500l1 2.500 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1z"/></svg></i><span>젠잇</span></a><a href="https://kamille032.tistory.com/" target="_blank" rel="noopener" title="티스토리"><i><img src="https://www.tistory.com/favicon.ico" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500h8.500"/><path d="M16.200 4.300a2.120 2.120 0 0 1 3 3L8 18.500l-4 1 1-4z"/><path d="M14 6.500l3 3"/></svg></i><span>티스토리</span></a><a href="https://www.youtube.com/@Catangnyak" target="_blank" rel="noopener" title="유튜브"><i><img src="https://www.youtube.com/favicon.ico" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="4"/><path d="M10.300 9.300v5.400l4.500-2.700z"/></svg></i><span>유튜브</span></a><a href="https://open.kakao.com/o/sxfpWiki" target="_blank" rel="noopener" title="카카오 오픈채팅"><i><img src="https://open.kakao.com/favicon.ico" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c4 0 7 2.500 7 5.700s-3 5.700-7 5.700c-.7 0-1.400-.1-2-.2L4.500 17l.8-3.200C3.900 12.800 3 11.300 3 9.700 3 6.500 6 4 10 4z"/><path d="M19.300 10.500c1.100.9 1.700 2.100 1.700 3.500 0 1.500-.7 2.800-1.900 3.700l.6 2.800-3-1.500c-2 .4-4-.1-5.400-1.100"/></svg></i><span>오픈채팅</span></a></nav></div></footer>
 <p class="last" id="last">젠잇에서 같이 시작한 동료분들, 계속 만들 이유가 되어주는 제작자님들, 댓글로 응원해 주시는 분들, 말없이 지켜봐 주시는 분들. 다들 오래 같이 있었으면 좋겠어요.</p>
 <dialog id="dlg" aria-labelledby="dt"><button class="x" aria-label="닫기">×</button><div class="d" id="d"></div></dialog>
 <script>
 const $=s=>document.getElementById(s),root=document.documentElement;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const pic=w=>`<img src="${esc(w.img)}" alt="${esc(w.title)} 표지" loading="lazy" onerror="this.parentNode.classList.add('bad')">${w.adult?'<span class="age">19</span>':''}`;
+const pic=w=>`<img src="${esc(w.img)}" alt="${esc(w.title)} 표지" loading="lazy" onerror="this.parentNode.classList.add('bad')">`;
 let cur=-1,tag='전체',idle=0;
 const n=WORKS.length,dial=$('dial'),mod=i=>((i%n)+n)%n;
 WORKS.forEach(w=>{const i=new Image();i.src=w.img});
@@ -496,7 +496,7 @@ function cards(id,ws){
  $(id).innerHTML=ws.map(w=>`<li class="card"><button class="cover" aria-label="${esc(w.title)} 자세히 보기">${pic(w)}</button><h3>${esc(w.title)}</h3>${w.by?`<p class="by">${esc(w.by)}</p>`:''}<p class="l">${esc(w.line)}</p></li>`).join('');
  [...$(id).children].forEach((c,i)=>c.firstChild.onclick=()=>open_(ws[i]))}
 function open_(w){
- $('d').innerHTML=`<div class="cover">${pic(w)}</div><div><h2 id="dt">${esc(w.title)}</h2>${w.by?`<p class="by">제작 ${esc(w.by)}</p>`:''}<p class="line">${esc(w.line)}</p>${w.desc?`<p>${esc(w.desc)}</p>`:''}<div class="tags">${w.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div><div class="btns">${w.links.map((l,i)=>`<a class="go${i?' alt':''}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div>${w.adult?'<p class="line" style="margin:14px 0 0;font-size:14px">젠잇에서 성인인증이 필요한 작품이에요.</p>':''}</div>`;
+ $('d').innerHTML=`<div class="cover">${pic(w)}</div><div><h2 id="dt">${esc(w.title)}</h2>${w.by?`<p class="by">제작 ${esc(w.by)}</p>`:''}<p class="line">${esc(w.line)}</p>${w.desc?`<p>${esc(w.desc)}</p>`:''}<div class="tags">${w.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div><div class="btns">${w.links.map((l,i)=>`<a class="go${i?' alt':''}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div></div>`;
  if(!$('dlg').open)$('dlg').showModal();gtag('event','select_content',{content_type:w.by?'추천 작품':'내 작품',content_id:w.title});try{history.replaceState(null,'','#w-'+w.id)}catch(e){}}
 $('dlg').addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};document.querySelector('.x').onclick=()=>$('dlg').close();
